@@ -1,0 +1,32 @@
+﻿@model List<MiniCRM.Domain.Entities.Contact>
+@{
+    ViewData["Title"] = "Contacts";
+}
+
+
+<div class="container mt-4">
+    <h2 class="mb-4">Converted Contacts</h2>
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Company</th>
+                <th>Converted At</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var contact in Model)
+            {
+                <tr>
+                    <td>@contact.Name</td>
+                    <td>@contact.Email</td>
+                    <td>@contact.Phone</td>
+                    <td>@contact.CompanyName</td>
+                    <td>@contact.ConvertedAt.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

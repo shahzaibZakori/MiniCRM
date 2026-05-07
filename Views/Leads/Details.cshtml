@@ -1,0 +1,202 @@
+﻿@model MiniCRM.Application.DTOs.LeadDto
+
+@{
+    ViewData["Title"] = "Lead History";
+
+    var statusClass = Model.Status switch
+    {
+        "New" => "bg-secondary",
+        "Contacted" => "bg-info",
+        "Qualified" => "bg-success",
+        "Lost" => "bg-danger",
+        "Converted" => "bg-primary",
+        _ => "bg-dark"
+    };
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🔍 Lead Details — @Model.Name</h2>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            ← Back
+        </a>
+    </div>
+
+    <!-- Lead Info -->
+    <div class="row mb-4">
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Lead Information</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Email:</strong>
+                        @Model.Email
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        @Model.Phone
+                    </p>
+
+                    <p>
+                        <strong>Company:</strong>
+                        @Model.CompanyName
+                    </p>
+
+                    <p>
+                        <strong>Assigned To:</strong>
+                        @Model.AssignedTo
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        <span class="badge @statusClass px-3 py-2">
+                            @Model.Status
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Created:</strong>
+                        @Model.CreatedAt.ToString("MMM dd, yyyy")
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status History -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Status History (Audit Trail)</h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover table-bordered mb-0">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Changed By</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.StatusHistories != null && Model.StatusHistories.Any())
+                    {
+                        @foreach (var h in Model.StatusHistories.OrderByDescending(x => x.ChangedAt))
+                        {
+                            <tr>
+                                <td>@h.FromStatus</td>
+
+                                <td>
+                                    <span class="badge bg-success">
+                                        @h.ToStatus
+                                    </span>
+                                </td>
+
+                                <td>@h.ChangedBy</td>
+
+                                <td>
+                                    @h.ChangedAt.ToString("MMM dd, yyyy HH:mm")
+                                </td>
+                            </tr>
+                        }
+                    } else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">
+                                No status history found.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+    <!-- Activity Logs -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Activity Log</h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover table-bordered mb-0">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Action</th>
+                        <th>Performed By</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.ActivityLogs != null && Model.ActivityLogs.Any())
+                    {
+                        @foreach (var log in Model.ActivityLogs.OrderByDescending(x => x.Timestamp))
+                        {
+                            <tr>
+
+                                <td>
+                                    @if (log.Action.Contains("Created"))
+                                    {
+                                        <span>🟢 @log.Action</span>
+                                    } else if (log.Action.Contains("Updated"))
+                                    {
+                                        <span>🟡 @log.Action</span>
+                                    } else if (log.Action.Contains("Deleted"))
+                                    {
+                                        <span>🔴 @log.Action</span>
+                                    } else
+                                    {
+                                        <span>🔹 @log.Action</span>
+                                    }
+                                </td>
+
+                                <td>@log.PerformedBy</td>
+
+                                <td>
+                                    @log.Timestamp.ToString("MMM dd, yyyy HH:mm")
+                                </td>
+
+                            </tr>
+                        }
+                    } else
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted py-3">
+                                No activity logs found.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>

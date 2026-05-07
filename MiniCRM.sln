@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniCRM", "MiniCRM.csproj", "{4EAA1C4B-C858-4CAF-835C-C59605E026CE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniCRM.Domain", "..\MiniCRM.domain\MiniCRM.Domain.csproj", "{885349C3-B236-4620-8BF4-A50142AA3B93}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniCRM.Application", "..\MiniCRM.Application\MiniCRM.Application.csproj", "{3521FBB8-2892-4770-9314-36FC87079068}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniCRM.Infrastructure", "..\MiniCRM.Infrastructure\MiniCRM.Infrastructure.csproj", "{5981A08C-37A5-44CF-925E-A2E4C8FD7D3D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4EAA1C4B-C858-4CAF-835C-C59605E026CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4EAA1C4B-C858-4CAF-835C-C59605E026CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4EAA1C4B-C858-4CAF-835C-C59605E026CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4EAA1C4B-C858-4CAF-835C-C59605E026CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{885349C3-B236-4620-8BF4-A50142AA3B93}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{885349C3-B236-4620-8BF4-A50142AA3B93}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{885349C3-B236-4620-8BF4-A50142AA3B93}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{885349C3-B236-4620-8BF4-A50142AA3B93}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3521FBB8-2892-4770-9314-36FC87079068}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3521FBB8-2892-4770-9314-36FC87079068}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3521FBB8-2892-4770-9314-36FC87079068}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3521FBB8-2892-4770-9314-36FC87079068}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5981A08C-37A5-44CF-925E-A2E4C8FD7D3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5981A08C-37A5-44CF-925E-A2E4C8FD7D3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5981A08C-37A5-44CF-925E-A2E4C8FD7D3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5981A08C-37A5-44CF-925E-A2E4C8FD7D3D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {70B30A72-AF2B-4436-84DE-1B3DE9E00309}
+	EndGlobalSection
+EndGlobal
